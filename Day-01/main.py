@@ -6,7 +6,7 @@ load_dotenv()
 client = genai.Client()
 
 prompt = f"""
-Hello, how are you?
+Hello, Nice to meet you !! How are you?
 """
 
 response = client.models.generate_content(

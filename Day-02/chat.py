@@ -8,7 +8,7 @@ client = genai.Client()
 
 config = types.GenerateContentConfig(
     system_instruction="You are a concise CloudSwift assistant. Keep answers short, clear, and helpful.",
-    temperature=0.2,
+    temperature=0.3,
     thinking_config=types.ThinkingConfig(
         thinking_level=types.ThinkingLevel.MEDIUM
     ),

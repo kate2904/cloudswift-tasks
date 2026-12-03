@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 
@@ -11,13 +11,12 @@ client = genai.Client()
 MODEL_ID = "gemini-3.5-flash-lite"
 
 SYSTEM_PROMPT = """You are a Support Ticket Classifier.
-For every incoming user/client message, you must classify:
+For every customer message, pick: you must classify:
 1. Category: One of [Billing, Technical, Access/Account, General]
 2. Priority: One of [Low, Medium, High]
 
-Follow this exact Chain-of-Thought process before giving the final labels:
-- Step 1 (Reasoning): Briefly identify the core issue, any urgency/business impact or user frustration, and if multiple issues exist, note the primary blocker or highest-risk issue.
-- Step 2 (Output): State the final Category and Priority clearly using the exact format below.
+First, think briefly in 1-2 short sentences about what the customer is saying and how urgent it is (if there are two issues, focus on the biggest problem first).
+Then write the Category and Priority.
 
 Use this exact output format:
 Reasoning: <1-2 concise sentences>

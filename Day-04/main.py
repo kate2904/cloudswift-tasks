@@ -64,7 +64,7 @@ def main() -> None:
 
     sample_resumes = [
         (
-            "Sample 1 (Clean)",
+            "Sample 1 - (Clean)",
             """
             Name: Isabell
             Email: Isabell@example.com
@@ -74,14 +74,14 @@ def main() -> None:
             """,
         ),
         (
-            "Sample 2 (Messy / Unstructured)",
+            "Sample 2 - (Messy / Unstructured)",
             """
             hey!! ping me at rita@mail.com or call whenever... worked ~2 yrs doing react stuff,
             tailwind, nextjs, some typescript & figma handoffs. mostly frontend dev here!
             """,
         ),
         (
-            "Sample 3 (Noisy / Mixed Format)",
+            "Sample 3 - (Noisy / Mixed Format)",
             """
             *** CURRICULUM VITAE ***
             Candidate -> Irene | Irene@example.org
@@ -90,7 +90,7 @@ def main() -> None:
             """,
         ),
         (
-            "Sample 4 (Email Forward / Date Range)",
+            "Sample 4 - (Email Forward / Date Range)",
             """
             --- FWD: SRE Profile ---
             Siddharth Kulkarni <sid.kulkarni@example.in>

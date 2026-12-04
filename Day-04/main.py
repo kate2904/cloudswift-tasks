@@ -39,14 +39,22 @@ def parse_resume(client: genai.Client, resume_text: str) -> CandidateProfile:
     {resume_text}
     """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=CandidateProfile,
-        ),
+    config = types.GenerateContentConfig(
+        response_mime_type="application/json",
+        response_schema=CandidateProfile,
     )
+
+    for model_name in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite"):
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=config,
+            )
+            break
+        except Exception:
+            if model_name == "gemini-3.1-flash-lite":
+                raise
 
     # Validate and return a CandidateProfile instance
     if response.parsed is not None:
@@ -64,47 +72,40 @@ def main() -> None:
 
     sample_resumes = [
         (
-            "Sample 1 - (Clean)",
+            "Sample 1 (Clean)",
             """
-            Name: Isabell
-            Email: Isabell@example.com
-            Experience: 1.5 years
+            Name: Irene
+            Email: irene@example.com
+            Experience: 3.5 years
             Primary Focus: Building REST APIs and microservices
             Skills: Python, FastAPI, PostgreSQL, Docker, Redis
             """,
         ),
         (
-            "Sample 2 - (Messy / Unstructured)",
+            "Sample 2 (Messy / Unstructured)",
             """
             hey!! ping me at rita@mail.com or call whenever... worked ~2 yrs doing react stuff,
             tailwind, nextjs, some typescript & figma handoffs. mostly frontend dev here!
             """,
         ),
         (
-            "Sample 3 - (Noisy / Mixed Format)",
+            "Sample 3 (Noisy / Mixed Format)",
             """
             *** CURRICULUM VITAE ***
-            Candidate -> Irene | Irene@example.org
+            Candidate -> Kath | kath@example.org
             Exp: 18 months working on PyTorch models, NLP pipelines, HuggingFace, and SQL.
             Looking for AI/ML roles.
             """,
         ),
-        (
-            "Sample 4 - (Email Forward / Date Range)",
-            """
-            --- FWD: SRE Profile ---
-            Siddharth Kulkarni <sid.kulkarni@example.in>
-            SRE (2023-Present), Cloud Ops (2021-2023)
-            Stack: AWS, Terraform, Kubernetes, CI/CD, Linux, Prometheus.
-            """,
-        ),
-        
     ]
 
     for label, text in sample_resumes:
         print(f"=== {label} ===")
-        profile = parse_resume(client, text)
-        print(json.dumps(profile.model_dump(mode="json"), indent=2))
+        try:
+            profile = parse_resume(client, text)
+            print(json.dumps(profile.model_dump(mode="json"), indent=2))
+        except Exception as exc:
+            print(f"Error on {label}: {exc}")
         print()
 
 

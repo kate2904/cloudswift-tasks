@@ -1,0 +1,9 @@
+# Day 03 — Support Ticket Classifier
+
+## What This Is
+Support ticket classifier (`ticket_classifier.py`) using `gemini-3.5-flash-lite` with 4-shot prompting and Chain-of-Thought reasoning to assign category and priority across support tickets.
+
+## How to Run
+```powershell
+uv pip install -r day-03\requirements.txt
+python Day-03\classifier.py
